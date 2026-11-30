@@ -56,10 +56,40 @@ public:
         }
         return nextR[0];
     }
+    int getIdx(vector<int>& ans, int x){
+        int low = 0;
+        int high = ans.size()-1;
+        int Ans = ans.size();
+        while(low<=high){
+            int mid = low + (high-low)/2;
+            if(ans[mid] >= x){
+                Ans = mid;
+                high = mid-1;
+            }else if(ans[mid]<x){
+                low = mid+1;
+            }
+        }
+        return Ans;
+    }
+    int solveOptimal(int n, vector<int>& nums){
+        vector<int> ans;
+        ans.push_back(nums[0]);
+        for(int i =1; i<n; i++){
+            if(nums[i]>ans.back()){
+                ans.push_back(nums[i]);
+            }else{
+                int index = getIdx(ans,nums[i]);
+                if(index!=ans.size())
+                    ans[index] = nums[i];
+            }
+        }
+        return ans.size();
+    }
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
         // vector<vector<int>> dp(n + 1, vector<int>(n + 1, -1));
         // return solveMem(n, nums, 0, -1, dp);
-        return solveTabSO(n, nums);
+        // return solveTabSO(n, nums);
+        return solveOptimal(n,nums);
     }
 };
