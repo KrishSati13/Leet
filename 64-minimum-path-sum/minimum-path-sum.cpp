@@ -33,7 +33,8 @@ public:
         dp[n][m] = grid[n][m];
         for (int i = n; i >= 0; i--) {
             for (int j = m; j >= 0; j--) {
-                if(i==n && j==m) continue;
+                if (i == n && j == m)
+                    continue;
                 int left = grid[i][j] + dp[i + 1][j];
                 int down = grid[i][j] + dp[i][j + 1];
                 dp[i][j] = min(left, down);
@@ -41,12 +42,30 @@ public:
         }
         return dp[0][0];
     }
+    int solveTabSo(vector<vector<int>>& grid) {
+        int n = grid.size() - 1;
+        int m = grid[0].size() - 1;
+        vector<int> curr(m + 2, 1e9);
+        vector<int> next(m + 2, 1e9);
+        curr[m] = grid[n][m];
+        for (int i = n; i >= 0; i--) {
+            for (int j = m; j >= 0; j--) {
+                if (i == n && j == m)
+                    continue;
+                int left = grid[i][j] + next[j];
+                int down = grid[i][j] + curr[j + 1];
+                curr[j] = min(left, down);
+            }
+            next = curr;
+        }
+        return next[0];
+    }
     int minPathSum(vector<vector<int>>& grid) {
         if (grid.size() == 1 && grid[0].size() == 1) {
             return grid[0][0];
         }
         // vector<vector<int>> dp(grid.size(), vector<int>(grid[0].size(), -1));
         // return solveMem(grid, 0, 0, dp);
-        return solveTab(grid);
+        return solveTabSo(grid);
     }
 };
